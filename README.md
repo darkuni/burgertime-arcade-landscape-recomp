@@ -47,9 +47,9 @@ Everything is read from the running game (exact, nothing is guessed from the pic
 The enemy pictures are drawn from your own ROMs at start-up; nothing is bundled.
 
 ## Controls
-Arrows move, Z (or Space) pepper, 5 coin, 1 / 2 start, L cycle landscape / square / cabinet 3:4, F11 full screen, Esc quit.
+Arrows move, Z (or Space) pepper, 5 coin, 1 / 2 start, L cycle landscape / square / cabinet 3:4, Tab DIP switches, F4 reset, F11 full screen, Esc quit.
 
-**Gamepad** (any standard controller, Steam Deck included): D-pad / left stick move, A or B pepper, Select = coin, Start = 1 player, X or Y = 2 players, right bumper = change view, right-stick click = Burger Time+ on/off, hold Select + Start for a second to quit.
+**Gamepad** (any standard controller, Steam Deck included): D-pad / left stick move, A or B pepper, Select = coin, Start = 1 player, X or Y = 2 players, right bumper = change view, right-stick click = Burger Time+ on/off, left-stick click = DIP switches, hold Select + Start for a second to quit.
 
 ### Original vs relaxed controls
 
@@ -58,6 +58,19 @@ The arcade stick is strictly four-way and unforgiving: two directions at once do
 - **Original** (default) - exactly the arcade behaviour.
 - **Relaxed** - same maze rules, but near misses are forgiven: a diagonal picks the direction you can actually use (up/down first), a ladder or floor within about 8 pixels pulls the chef into line, and left+right or up+down cancel. The choice is remembered between runs.
 
+
+## DIP switches
+
+Click **DIP SWITCHES** at the bottom of the left panel, press **Tab**, or click the left stick on a gamepad. Both
+banks are drawn as they sit on the board: click any switch to flip it, or click a setting to step through its
+values (each one lists the switches it uses; the settings come from MAME's `btime` driver). The game reads the
+switches when it starts up, so after a change press the big **RESET** button (it flashes "RESET TO APPLY CHANGES"
+until you do); **F4** resets any time too. **DEFAULTS** puts the factory settings back. The button is greyed out
+while a game is being played, because a reset would end it (Tab still opens the screen). The switches are saved
+with your settings. Keyboard: arrows move, Enter changes. Gamepad: D-pad moves, A changes, B closes.
+
+On this board switch 8 of SW1 isn't a switch (MAME wires the vertical blank there), and SW1-5 must stay off: on, the
+game locks up at boot, as the screen warns.
 
 ## Releases
 

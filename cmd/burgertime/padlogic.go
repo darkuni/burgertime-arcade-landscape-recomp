@@ -11,6 +11,8 @@ type padTracker struct {
 	prevView  bool
 	prevLB    bool
 	prevR3    bool
+	prevL3    bool
+	last      padState
 	connected bool
 }
 

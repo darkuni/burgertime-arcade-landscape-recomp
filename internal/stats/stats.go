@@ -195,3 +195,11 @@ func (t *Tracker) Save(path string) error {
 	t.Dirty = false
 	return os.WriteFile(path, d, 0o644)
 }
+
+// Rebind follows a new game object (the machine was reset): the all-time
+// counts are kept, the running game is forgotten.
+func (t *Tracker) Rebind(g *game.Game) {
+	t.g = g
+	g.OnEvent = t.Event
+	t.Playing = false
+}

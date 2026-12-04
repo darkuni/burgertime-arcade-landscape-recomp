@@ -31,6 +31,7 @@ import (
 	"github.com/hajimehoshi/ebiten/v2/inpututil"
 
 	"burgertime/internal/assets"
+	"burgertime/internal/dipui"
 	"burgertime/internal/game"
 	"burgertime/internal/sound"
 	"burgertime/internal/stats"
@@ -64,6 +65,14 @@ type app struct {
 	plus     bool
 	tr       *stats.Tracker
 	trFrames int
+	roms     *assets.ROMs
+	// DIP switch screen
+	dip      *dipui.Screen
+	hoverBtn bool
+	prevNav  [5]bool
+	dipMX    int
+	dipMY    int
+	frames   int
 }
 
 // pcm streams the synthesiser as 16-bit stereo little-endian samples.
@@ -88,6 +97,24 @@ func (p *pcm) Read(out []byte) (int, error) {
 }
 
 func (a *app) Update() error {
+	a.frames++
+	if inpututil.IsKeyJustPressed(ebiten.KeyF4) {
+		a.dip.Reset()
+	}
+	if a.dip.Open {
+		// the machine keeps running, with nothing pressed
+		pd := a.pad.poll()
+		if pd.quit {
+			return ebiten.Termination
+		}
+		a.updateDips(pd)
+		if inpututil.IsKeyJustPressed(ebiten.KeyF11) {
+			ebiten.SetFullscreen(!ebiten.IsFullscreen())
+		}
+		a.g.P1, a.g.P2, a.g.System = 0xff, 0xff, 0x07
+		a.runBoard(false)
+		return nil
+	}
 	if inpututil.IsKeyJustPressed(ebiten.KeyEscape) {
 		return ebiten.Termination
 	}
@@ -118,6 +145,7 @@ func (a *app) Update() error {
 	if pd.quit {
 		return ebiten.Termination
 	}
+	a.dipOpenInput(pd)
 	if pd.view {
 		a.view = (a.view + 1) % 3
 	}
@@ -176,7 +204,12 @@ func (a *app) Update() error {
 		sys |= game.SysCoin1
 	}
 	a.g.P1, a.g.P2, a.g.System = p1, p1, sys
+	a.runBoard(coinPressed)
+	return nil
+}
 
+// runBoard runs the board for one host update.
+func (a *app) runBoard(coinPressed bool) {
 	// the board runs at 57.44 frames per second, the host at 60 updates
 	a.acc += gameHz / hostHz
 	for a.acc >= 1 {
@@ -200,11 +233,17 @@ func (a *app) Update() error {
 		a.trFrames = 0
 		a.saveStats()
 	}
-	return nil
 }
 
 func (a *app) Draw(screen *ebiten.Image) {
 	defer a.drawNotice(screen)
+	if a.dip.Open {
+		a.dip.Frames = a.frames
+		a.dip.Draw(a.land)
+		a.landIm.WritePixels(a.land.Pix)
+		screen.DrawImage(a.landIm, nil)
+		return
+	}
 	st := video.State{VRAM: a.g.VRAM, CRAM: a.g.CRAM, Palette: a.g.Palette, VidCtl: a.g.VidCtl}
 	st.Scroll[0] = a.g.Scroll
 	img := a.r.Image(&st)
@@ -215,6 +254,7 @@ func (a *app) Draw(screen *ebiten.Image) {
 		} else {
 			video.Landscape(a.land, img)
 		}
+		a.dip.DrawButton(a.land, dipButton, a.hoverBtn, a.tr.Playing)
 		a.landIm.WritePixels(a.land.Pix)
 		screen.DrawImage(a.landIm, nil)
 		return
@@ -228,6 +268,9 @@ func (a *app) Draw(screen *ebiten.Image) {
 }
 
 func (a *app) Layout(_, _ int) (int, int) {
+	if a.dip != nil && a.dip.Open {
+		return video.LandscapeW, video.LandscapeH
+	}
 	switch a.view {
 	case 0:
 		return video.LandscapeW, video.LandscapeH
@@ -345,6 +388,7 @@ func main() {
 		relaxed: loadRelaxed(),
 		plus:    loadPlus() && !classic,
 		g:       game.New(roms),
+		roms:    roms,
 		r:       video.New(roms.Decode()),
 		screen:  ebiten.NewImage(video.Visible, video.Visible),
 		land:    image.NewRGBA(image.Rect(0, 0, video.LandscapeW, video.LandscapeH)),
@@ -353,6 +397,8 @@ func main() {
 	if classic {
 		a.view = 1 // the original square picture
 	}
+	loadDips(a.g)
+	a.dip = a.newDIPScreen()
 	a.tr = stats.New(a.g)
 	a.tr.Icons = stats.EnemyIcons(roms)
 	if f := statsFile(); f != "" {
@@ -431,8 +477,8 @@ func (a *app) drawNotice(screen *ebiten.Image) {
 	a.notice--
 	msg := a.noticeMsg
 	x, y := 2, 2
-	if a.view == 0 {
-		x, y = 4, 190
+	if a.view == 0 || a.dip.Open {
+		x, y = 4, 182
 	}
 	ebitenutil.DebugPrintAt(screen, msg, x, y)
 }
