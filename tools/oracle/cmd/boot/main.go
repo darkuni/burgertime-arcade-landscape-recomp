@@ -5,7 +5,7 @@ import (
 	"os"
 	"sort"
 
-	"burgertime/tools/oracle/machine"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/tools/oracle/machine"
 )
 
 var dumped bool

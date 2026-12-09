@@ -11,7 +11,7 @@ import (
 	"sort"
 	"strconv"
 
-	"burgertime/tools/oracle/machine"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/tools/oracle/machine"
 )
 
 type covEnt struct {

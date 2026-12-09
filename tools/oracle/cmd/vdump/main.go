@@ -5,7 +5,7 @@ import (
 	"os"
 	"strconv"
 
-	"burgertime/tools/oracle/machine"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/tools/oracle/machine"
 )
 
 func main() {

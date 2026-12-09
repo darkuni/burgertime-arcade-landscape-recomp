@@ -6,9 +6,9 @@ package hybrid
 import (
 	"fmt"
 
-	"burgertime/internal/game"
-	"burgertime/tools/oracle/machine"
-	"burgertime/tools/oracle/m6502"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/game"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/tools/oracle/m6502"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/tools/oracle/machine"
 )
 
 var sentinel = uint16(0xfff9) // address the reference CPU "returns" to when a call ends

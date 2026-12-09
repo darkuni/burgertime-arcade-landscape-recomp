@@ -5,8 +5,8 @@ import (
 	"os"
 	"sort"
 
-	"burgertime/internal/assets"
-	"burgertime/internal/sound"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/assets"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/sound"
 )
 
 func main() {

@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"burgertime/internal/assets"
-	"burgertime/internal/game"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/assets"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/game"
 )
 
 func newTracker() *Tracker {

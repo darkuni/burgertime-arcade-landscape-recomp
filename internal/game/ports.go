@@ -23,7 +23,15 @@ func PortTable() map[uint16]func(g *Game, r *Regs) {
 		0xd339: func(g *Game, r *Regs) { g.sub_d339() },
 		0xd99b: func(g *Game, r *Regs) { g.sub_d99b() },
 		0xdb6d: func(g *Game, r *Regs) { g.sub_db6d(r.Y) },
-		0xdb5b: func(g *Game, r *Regs) { x, z := g.sub_db5b(r.Y); r.X = x; r.A = 0xff; r.P = 0; if z { r.P = FlagZ } },
+		0xdb5b: func(g *Game, r *Regs) {
+			x, z := g.sub_db5b(r.Y)
+			r.X = x
+			r.A = 0xff
+			r.P = 0
+			if z {
+				r.P = FlagZ
+			}
+		},
 		0xd899: func(g *Game, r *Regs) { g.sub_d899() },
 		0xe775: func(g *Game, r *Regs) { g.sub_e775(); r.X = 6 },
 		0xcb6e: func(g *Game, r *Regs) { r.A = r.Y; g.sub_cb6e(); r.X = g.RAM[zPlayer]; r.P = nz(r.A) },

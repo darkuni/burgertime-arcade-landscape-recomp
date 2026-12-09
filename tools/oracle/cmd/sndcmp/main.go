@@ -11,15 +11,15 @@ import (
 	"strconv"
 	"strings"
 
-	"burgertime/internal/assets"
-	"burgertime/internal/sound"
-	"burgertime/tools/oracle/machine"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/assets"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/sound"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/tools/oracle/machine"
 )
 
 type w struct {
-	t         uint64
-	chip      int
-	reg, val  byte
+	t        uint64
+	chip     int
+	reg, val byte
 }
 
 func main() {

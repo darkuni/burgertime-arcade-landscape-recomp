@@ -4,9 +4,9 @@ import (
 	"image"
 	"image/color"
 
-	"burgertime/internal/assets"
-	"burgertime/internal/game"
-	"burgertime/internal/video"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/assets"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/game"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/video"
 )
 
 // The first picture of each enemy in the ROM's frame lists: hot dog (kind 1),

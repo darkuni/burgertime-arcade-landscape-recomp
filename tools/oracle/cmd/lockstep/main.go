@@ -14,10 +14,10 @@ import (
 	"sort"
 	"strconv"
 
-	"burgertime/internal/assets"
-	"burgertime/internal/game"
-	"burgertime/tools/oracle/hybrid"
-	"burgertime/tools/oracle/machine"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/assets"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/game"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/tools/oracle/hybrid"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/tools/oracle/machine"
 )
 
 // bytes of the work RAM that hold no game state: stack page and the padding

@@ -1,6 +1,6 @@
 package game
 
-import "burgertime/internal/dipui"
+import "github.com/darkuni/burgertime-arcade-landscape-recomp/internal/dipui"
 
 // DIPSpec is Burger Time's two switch banks for the DIP screen (MAME btime
 // driver). Bit 7 of the first bank is not a switch: the board wires the

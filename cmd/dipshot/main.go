@@ -13,11 +13,11 @@ import (
 	"strconv"
 	"strings"
 
-	"burgertime/internal/assets"
-	"burgertime/internal/dipui"
-	"burgertime/internal/game"
-	"burgertime/internal/stats"
-	"burgertime/internal/video"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/assets"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/dipui"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/game"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/stats"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/video"
 )
 
 func save(img image.Image, name string) {

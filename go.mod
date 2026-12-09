@@ -1,4 +1,4 @@
-module burgertime
+module github.com/darkuni/burgertime-arcade-landscape-recomp
 
 go 1.24
 

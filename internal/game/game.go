@@ -12,7 +12,7 @@
 package game
 
 import (
-	"burgertime/internal/assets"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/assets"
 )
 
 // Input bits (active low, as on the real board unless noted).

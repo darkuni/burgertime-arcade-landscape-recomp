@@ -1,4 +1,4 @@
-package main
+package cabinet
 
 import (
 	"encoding/json"
@@ -8,8 +8,8 @@ import (
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/inpututil"
 
-	"burgertime/internal/dipui"
-	"burgertime/internal/game"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/dipui"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/game"
 )
 
 // dipButton sits at the foot of the left bar (the bar is 72 pixels wide).
@@ -17,7 +17,7 @@ var dipButton = dipui.Rect{X: 3, Y: 200, W: 65, H: 12}
 
 // newDIPScreen makes the DIP screen. The banks are read from whichever game
 // object is running, since a reset makes a new one.
-func (a *app) newDIPScreen() *dipui.Screen {
+func (a *Cabinet) newDIPScreen() *dipui.Screen {
 	s := dipui.New(game.DIPSpec, func(i int) byte {
 		if i == 0 {
 			return a.g.DSW1
@@ -38,7 +38,7 @@ func (a *app) newDIPScreen() *dipui.Screen {
 
 // resetMachine is the PCB reset: the game starts again from its reset code
 // with the switches as they are now.
-func (a *app) resetMachine() {
+func (a *Cabinet) resetMachine() {
 	g := game.New(a.roms)
 	g.DSW1, g.DSW2 = a.g.DSW1, a.g.DSW2
 	g.Relaxed = a.relaxed
@@ -49,7 +49,7 @@ func (a *app) resetMachine() {
 
 // dipOpenInput handles the ways into the DIP screen while it is closed:
 // Tab, a left stick click, or a click on the button (not during a game).
-func (a *app) dipOpenInput(pd padState) {
+func (a *Cabinet) dipOpenInput(pd padState) {
 	if inpututil.IsKeyJustPressed(ebiten.KeyTab) || pd.dips {
 		a.openDips(pd.dips)
 		return
@@ -70,7 +70,7 @@ func (a *app) dipOpenInput(pd padState) {
 	}
 }
 
-func (a *app) openDips(pad bool) {
+func (a *Cabinet) openDips(pad bool) {
 	a.dip.Open, a.dip.Focus = true, -1
 	if pad {
 		a.dip.Focus = 0
@@ -81,7 +81,7 @@ func (a *app) openDips(pad bool) {
 
 // updateDips handles the DIP screen while it is open. The canvas is the
 // window's layout, so cursor positions are canvas pixels already.
-func (a *app) updateDips(pd padState) {
+func (a *Cabinet) updateDips(pd padState) {
 	if inpututil.IsKeyJustPressed(ebiten.KeyEscape) || inpututil.IsKeyJustPressed(ebiten.KeyTab) || pd.dips || pd.b {
 		a.dip.Open = false
 		return
@@ -114,7 +114,7 @@ func (a *app) updateDips(pd padState) {
 
 type dipSettings struct{ DSW1, DSW2 int }
 
-func (a *app) saveDips() {
+func (a *Cabinet) saveDips() {
 	f := dipsFile()
 	if f == "" {
 		return

@@ -410,7 +410,6 @@ func (g *Game) sub_ea8f(idx byte) {
 	g.sub_eb61(2)
 }
 
-
 // sub_ebad runs the squashed enemies' animation and removes them at the end.
 func (g *Game) sub_ebad() {
 	R := &g.RAM

@@ -6,7 +6,7 @@ import (
 	"image"
 	"image/color"
 
-	"burgertime/internal/assets"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/assets"
 )
 
 // State is everything the video hardware reads.

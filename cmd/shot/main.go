@@ -11,9 +11,9 @@ import (
 	"strconv"
 	"strings"
 
-	"burgertime/internal/assets"
-	"burgertime/internal/game"
-	"burgertime/internal/video"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/assets"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/game"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/video"
 )
 
 func main() {

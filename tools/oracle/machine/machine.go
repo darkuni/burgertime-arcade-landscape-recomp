@@ -9,7 +9,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"burgertime/tools/oracle/m6502"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/tools/oracle/m6502"
 )
 
 const (

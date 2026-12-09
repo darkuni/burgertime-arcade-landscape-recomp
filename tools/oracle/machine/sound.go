@@ -3,7 +3,7 @@ package machine
 import (
 	"fmt"
 
-	"burgertime/tools/oracle/m6502"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/tools/oracle/m6502"
 )
 
 // Sound CPU clock is 500 kHz: one sound cycle per three main cycles.

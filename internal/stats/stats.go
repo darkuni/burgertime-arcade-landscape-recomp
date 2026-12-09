@@ -8,7 +8,7 @@ import (
 	"image"
 	"os"
 
-	"burgertime/internal/game"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/game"
 )
 
 // Enemy kinds as the ROM numbers them (1..3); index = kind-1.

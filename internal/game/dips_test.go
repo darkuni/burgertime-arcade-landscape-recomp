@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"burgertime/internal/assets"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/assets"
 )
 
 // TestLivesSwitch checks the DIP switches reach the game: a game started

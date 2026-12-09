@@ -7,9 +7,9 @@ import (
 	"os"
 	"strconv"
 
-	"burgertime/internal/assets"
-	"burgertime/internal/video"
-	"burgertime/tools/oracle/machine"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/assets"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/video"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/tools/oracle/machine"
 )
 
 func main() {
