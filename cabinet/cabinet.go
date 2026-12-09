@@ -1,6 +1,7 @@
 // Package cabinet is Burger Time as an ebiten.Game that other programs can run:
 // the standalone burgertime command and the MonroeWorld's Arcade++ collection
-// both use it. Update returns ebiten.Termination when the player quits.
+// both use it. Update returns ebiten.Termination when the player quits (in a
+// host, Esc first ends a game in progress, back to the title screen).
 //
 // Burger Time — a native Go rewrite of Data East's 1982 arcade game.
 //
@@ -77,6 +78,8 @@ type Cabinet struct {
 	dipMY    int
 	frames   int
 	player   *audio.Player
+	// embedded: running inside a host program (Arcade++)
+	embedded bool
 }
 
 // pcm streams the synthesiser as 16-bit stereo little-endian samples.
@@ -109,7 +112,7 @@ func (a *Cabinet) Update() error {
 		// the machine keeps running, with nothing pressed
 		pd := a.pad.poll()
 		if pd.quit {
-			return ebiten.Termination
+			return a.quit()
 		}
 		a.updateDips(pd)
 		if inpututil.IsKeyJustPressed(ebiten.KeyF11) {
@@ -120,7 +123,7 @@ func (a *Cabinet) Update() error {
 		return nil
 	}
 	if inpututil.IsKeyJustPressed(ebiten.KeyEscape) {
-		return ebiten.Termination
+		return a.quit()
 	}
 	if inpututil.IsKeyJustPressed(ebiten.KeyL) {
 		a.view = (a.view + 1) % 3
@@ -147,7 +150,7 @@ func (a *Cabinet) Update() error {
 	}
 	pd := a.pad.poll()
 	if pd.quit {
-		return ebiten.Termination
+		return a.quit()
 	}
 	a.dipOpenInput(pd)
 	if pd.view {
@@ -380,14 +383,15 @@ func New(opt Options) (*Cabinet, error) {
 		return nil, errors.New(romProblem(err, paths))
 	}
 	a := &Cabinet{
-		relaxed: loadRelaxed(),
-		plus:    loadPlus() && !opt.Classic,
-		g:       game.New(roms),
-		roms:    roms,
-		r:       video.New(roms.Decode()),
-		screen:  ebiten.NewImage(video.Visible, video.Visible),
-		land:    image.NewRGBA(image.Rect(0, 0, video.LandscapeW, video.LandscapeH)),
-		landIm:  ebiten.NewImage(video.LandscapeW, video.LandscapeH),
+		embedded: opt.Embedded,
+		relaxed:  loadRelaxed(),
+		plus:     loadPlus() && !opt.Classic,
+		g:        game.New(roms),
+		roms:     roms,
+		r:        video.New(roms.Decode()),
+		screen:   ebiten.NewImage(video.Visible, video.Visible),
+		land:     image.NewRGBA(image.Rect(0, 0, video.LandscapeW, video.LandscapeH)),
+		landIm:   ebiten.NewImage(video.LandscapeW, video.LandscapeH),
 	}
 	if opt.Classic {
 		a.view = 1 // the original square picture
@@ -516,4 +520,15 @@ func saveRelaxed(on bool) {
 	}
 	_ = os.MkdirAll(filepath.Dir(f), 0o755)
 	_ = os.WriteFile(f, []byte(v+"\n"), 0o644)
+}
+
+// quit is Esc or the Select+Start hold. Standalone it closes the program. In
+// a host it first ends a game in progress with a PCB reset, which brings the
+// title screen back; from the title screen it hands control back to the host.
+func (a *Cabinet) quit() error {
+	if a.embedded && a.tr.Playing {
+		a.resetMachine()
+		return nil
+	}
+	return ebiten.Termination
 }
