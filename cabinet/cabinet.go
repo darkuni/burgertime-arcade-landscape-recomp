@@ -21,6 +21,7 @@ package cabinet
 import (
 	"errors"
 	"fmt"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/achieve"
 	"image"
 	"os"
 	"path/filepath"
@@ -80,6 +81,8 @@ type Cabinet struct {
 	player   *audio.Player
 	// embedded: running inside a host program (Arcade++)
 	embedded bool
+	ach      *achieve.Engine
+	run      achRun // this game's achievement progress
 }
 
 // pcm streams the synthesiser as 16-bit stereo little-endian samples.
@@ -230,6 +233,7 @@ func (a *Cabinet) runBoard(coinPressed bool) {
 		}
 		a.g.Frame()
 		a.tr.Frame()
+		a.updateAchievements()
 		for _, c := range a.g.SndCmds {
 			a.synth.Command(c)
 		}
@@ -262,10 +266,12 @@ func (a *Cabinet) Draw(screen *ebiten.Image) {
 			video.Landscape(a.land, img)
 		}
 		a.dip.DrawButton(a.land, dipButton, a.hoverBtn, a.tr.Playing)
+		a.drawAchievements(a.land, (video.LandscapeW-video.Visible)/2)
 		a.landIm.WritePixels(a.land.Pix)
 		screen.DrawImage(a.landIm, nil)
 		return
 	}
+	a.drawAchievements(img, 0)
 	a.screen.WritePixels(img.Pix)
 	op := &ebiten.DrawImageOptions{}
 	if a.view == 2 {
@@ -413,6 +419,7 @@ func New(opt Options) (*Cabinet, error) {
 	if err != nil {
 		return nil, err
 	}
+	a.ach = achieve.New(achievementGame, achievementList, ctx)
 	a.player.SetBufferSize(60 * time.Millisecond)
 	a.player.Play()
 	return a, nil
