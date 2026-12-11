@@ -22,6 +22,7 @@ import (
 	"errors"
 	"fmt"
 	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/achieve"
+	"github.com/darkuni/burgertime-arcade-landscape-recomp/internal/hiscore"
 	"image"
 	"os"
 	"path/filepath"
@@ -81,6 +82,7 @@ type Cabinet struct {
 	player   *audio.Player
 	// embedded: running inside a host program (Arcade++)
 	embedded bool
+	hi       *hiscore.Table // the high-score table, kept between sessions
 	ach      *achieve.Engine
 	run      achRun // this game's achievement progress
 }
@@ -234,6 +236,7 @@ func (a *Cabinet) runBoard(coinPressed bool) {
 		a.g.Frame()
 		a.tr.Frame()
 		a.updateAchievements()
+		a.hi.Frame()
 		for _, c := range a.g.SndCmds {
 			a.synth.Command(c)
 		}
@@ -420,6 +423,11 @@ func New(opt Options) (*Cabinet, error) {
 		return nil, err
 	}
 	a.ach = achieve.New(achievementGame, achievementList, ctx)
+	{
+		mem := a.g.RAM[:] // MAME hiscore.dat's btime entry
+		a.hi = hiscore.New("btime",
+			hiscore.Region{Mem: mem, Off: 0x033, Len: 0x27, Start: 0x00, End: 0xff})
+	}
 	a.player.SetBufferSize(60 * time.Millisecond)
 	a.player.Play()
 	return a, nil
